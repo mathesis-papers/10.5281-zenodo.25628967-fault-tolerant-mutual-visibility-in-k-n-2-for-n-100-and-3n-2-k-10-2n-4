@@ -5,13 +5,15 @@
 For the mutual part of Cicerone’s Problem 1 (arXiv:2612.20000v1, §6.3, p. 26), we determine the k-fault-tolerant mutual-visibility number of K(n,2) for n ≥ 100 and 3n/2 < k+10 ≤ 2n−4 by forcing a star among the omitted pairs. The minimum number of omissions is k+7+i, where i = min{3, max{0, 2k+17−3n}}. Below the upper endpoint, every maximum set avoids all pairs through some point. At the endpoint the unique exception up to relabelling omits the edges of the complete bipartite graph K₂,ₙ₋₂.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25628968](https://doi.org/10.5281/zenodo.25628968)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25628967](https://doi.org/10.5281/zenodo.25628967)
 - License: CC-BY-4.0
 - Version: 3
 - Mathesis record: [cicerone-2026-kneser-post-subcubic-mutual](https://mathesis-omega-research.apps.chrono-ai.fun/papers/cicerone-2026-kneser-post-subcubic-mutual?version=3)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Fault-tolerant mutual visibility in K(n,2) for n ≥ 100 and 3n/2 < k+10 ≤ 2n−4 (Cicerone's Problem 1). Mathesis, version 3. https://mathesis-omega-research.apps.chrono-ai.fun/papers/cicerone-2026-kneser-post-subcubic-mutual?version=3
+Haobo Ma, Wenlin Zhang (2026). Fault-tolerant mutual visibility in K(n,2) for n ≥ 100 and 3n/2 < k+10 ≤ 2n−4 (Cicerone's Problem 1). Mathesis, version 3. https://doi.org/10.5281/zenodo.25628968
 
 ## Statement progress
 
