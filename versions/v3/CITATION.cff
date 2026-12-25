@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Fault-tolerant mutual visibility in K(n,2) for n ≥ 100 and 3n/2 < k+10 ≤ 2n−4 (Cicerone's Problem 1)"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-25"
+version: "3"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/cicerone-2026-kneser-post-subcubic-mutual?version=3"
+license: "CC-BY-4.0"

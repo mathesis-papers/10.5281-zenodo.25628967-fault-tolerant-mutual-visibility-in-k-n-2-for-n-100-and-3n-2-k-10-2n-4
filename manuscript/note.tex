@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Fault-tolerant mutual visibility in K(n,2) for n \unichar{8805} 100 and 3n/2 < k+10 \unichar{8804} 2n\unichar{8722}4 (Cicerone's Problem 1)},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Fault-tolerant mutual-visibility; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Fault-tolerant mutual visibility in $K(n,2)$ for\\
+$n\ge100$ and $3n/2<k+10\le2n-4$\\
+(Cicerone's Problem~1)}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the mutual part of Cicerone's Problem~1 (arXiv:2612.20000v1,
+\S6.3, p.~26), we determine the $k$-fault-tolerant mutual-visibility
+number of $K(n,2)$ for $n\ge100$ and $3n/2<k+10\le2n-4$ by forcing
+a star among the omitted pairs.
+The minimum number of omissions is $k+7+i$, where
+$i=\min\{3,\max\{0,2k+17-3n\}\}$.
+Below the upper endpoint, every maximum set avoids all pairs through
+some point. At the endpoint the unique exception up to relabelling
+omits the edges of the complete bipartite graph $K_{2,n-2}$.
+\end{abstract}
+
+\section{The question and the answer}
+The vertices of the Kneser graph $K(n,2)$ are the pairs from
+$[n]=\{1,\ldots,n\}$, with disjoint pairs adjacent. Cicerone
+\cite[Problem~1, p.~26]{C} asks
+\begin{quote}
+\textquotedblleft For $k\ge1$, determine $f\mu^{(k)}(K(n,2))$ and
+$f\mu_o^{(k)}(K(n,2))$ throughout the remaining range
+$7\le n\le 2k+5$ with $k<\binom{n-3}{2}$.\textquotedblright
+\end{quote}
+We determine the first parameter on the interval in Theorem~\ref{main}.
+The second concerns outer visibility, where nonadjacent pairs with just
+one endpoint in the set also impose constraints \cite[Definition~2.2(ii), p.~5]{C}.
+
+For zero faults, Boruzanl{\i} Ekinci and Bujt\'as
+\cite[Proposition~17, p.~14]{B} found that four omissions suffice and
+are necessary for $n\ge8$. For $k\ge1$ and $n\ge2k+6$, Cicerone
+\cite[Theorem~6.8, pp.~25--26]{C} found the minimum to be $k+6$, $k+5$
+and $k+4$ for $n=2k+6$, $n=2k+7$ and $n\ge2k+8$, respectively.
+Cicerone's constructions spread the omitted pairs over small components.
+In our range, one fewer omission than the claimed minimum would force
+all pairs through a single point to be omitted.
+
+\begin{theorem}\label{main}
+Let $n,k$ be positive integers with $n\ge100$ and
+$3n/2<k+10\le2n-4$. In the graph $K(n,2)$ on the two-element subsets
+of $\{1,\dots,n\}$ with adjacency by disjointness, let
+$f\mu^{(k)}(K(n,2))$ be the maximum size of a vertex set $X$ in which
+each two distinct nonadjacent members have $k+1$ internally disjoint
+shortest paths with all internal vertices outside $X$. Then
+\[
+ f\mu^{(k)}(K(n,2))=\binom n2-k-7-i,\qquad
+ i=\min\{3,\max\{0,2k+17-3n\}\}.
+\]
+\end{theorem}
+
+\section{Forcing a star}
+The definition in Theorem~\ref{main} is that of Cicerone, Di Stefano,
+Klav\v zar and Zhang \cite[Definition~3.1, p.~5]{D}.
+Our interval lies inside the question since $2k+5>3n-15\ge n$
+and $k\le2n-14<\binom{n-3}{2}$.
+
+Ma and Zhang use degrees of omitted pairs to force a star at
+$n=k+4$ \cite[\S2, p.~2]{M4} and to bound families covering all points
+at $n=k+6$ \cite[\S2, pp.~2--3]{M6}. Here we use the same approach
+by counting vertices of degree at least three.
+
+Following Cicerone \cite[p.~25]{C}, write $F$ for the graph on $[n]$ of pairs outside $X$ and $m$ for its
+number of edges. In any graph $G$, write $e_G(T)$ for the number of edges
+inside a triple $T$ and $t_G(T)$ for the number meeting it. Thus
+\[
+ t_G(T)=\sum_{x\in T}\deg_G(x)-e_G(T).
+\]
+Call $T$ active in $G$ if $e_G(T)\le1$. By Cicerone's criterion
+\cite[Lemma~6.5, (22), pp.~22--23]{C}, feasibility is equivalent to
+\begin{equation}\label{cap}
+ t_F(T)\le m-k-1\qquad\text{for every active triple in }F.
+\end{equation}
+Indeed, two intersecting pairs of $X$ have union an active triple,
+and each active triple arises this way. Their distance is two, and the
+possible middle vertices outside $X$ are exactly the $m-t_F(T)$ edges
+disjoint from the triple. Distinct choices give internally disjoint paths.
+
+Suppose fewer than $k+7+i$ omissions suffice. Removing members of $X$
+preserves feasibility \cite[(5), p.~4]{C}, since the remaining pairs of endpoints keep all
+their paths. We may therefore assume
+\[
+ m=k+6+i,\qquad 3n-7\le2m,\qquad m<2n-4.
+\]
+Here $2(k+10)\ge3n+1$ by integrality and $i\le3$.
+By \eqref{cap}, an active triple meets at most $5+i\le8$ edges.
+
+In a graph on $s$ vertices with fewer than $2s-4$ edges, every
+nonuniversal vertex $a$ lies in an active triple. Take a nonneighbour
+$b\ne a$. If all other vertices were adjacent to both, the edges at
+$a$ and $b$ alone would number $2s-4$. A vertex missing one of these
+adjacencies completes the required triple.
+
+If $F$ has no universal vertex, it follows that its maximum degree is at
+most eight. Let $S$ consist of the vertices of degree at least three.
+Since $3n-7\le2m\le2n+6|S|$, we have $|S|\ge16$. For any vertex $a$,
+choose two distinct members of $S$ outside its closed neighbourhood
+(which has size at most nine). Together with $a$ they form an active
+triple meeting at least $\deg_F(a)+3+3-1$ edges. Thus every degree is
+at most three. Now choose three pairwise nonadjacent members of $S$
+greedily, as each choice excludes at most four vertices. They meet at
+least nine edges, a contradiction.
+
+\section{The cost of the remaining edges}
+Delete a universal vertex from $F$, leaving a graph $H$ on $q=n-1$
+vertices with $h=m-q$ edges. A triple through the centre is inactive.
+Every other triple has unchanged internal edges and meets exactly three
+fewer edges in $H$. Consequently
+\begin{equation}\label{res}
+ q\ge99,\qquad q-4\le 2h,\qquad h<q-1,\qquad
+ t_H(T)\le c=2+i\quad\text{for active }T.
+\end{equation}
+Write $d(x)=\deg_H(x)$. There is no universal vertex in $H$, so the
+preceding argument gives $d(x)\le c\le5$. At least $19$ vertices have
+positive degree since $2h\ge95$. Given distinct $x,y$, choose such a
+vertex $z$ outside both closed neighbourhoods, which together contain
+at most twelve vertices. The triple is active, so
+\[
+ d(x)+d(y)\le c-1+\mathbf1_{\{xy\in E(H)\}}.
+\]
+Taking $y$ of positive degree outside the closed neighbourhood of $x$
+gives $d(x)\le c-2$. This excludes $c=2$. We claim that
+\begin{equation}\label{bound}
+ 2h\le q+3(c-3)\qquad(3\le c\le5).
+\end{equation}
+For $c=3$ all degrees are at most one. For $c=4$ the vertices of degree
+two are pairwise adjacent by the pair inequality, so there are at most
+three of them. This proves both bounds by summing degrees.
+
+For $c=5$, if $a$ has degree three, the pair inequality forces all
+other degrees to be at most two and all other vertices of degree at
+least two to be neighbours of $a$. Thus $2h\le q+2+3$.
+Otherwise the maximum degree is at most two. Seven vertices of degree
+two would contain an independent triple, since each choice excludes at
+most three. That triple would meet six edges, contrary to \eqref{res}.
+Hence $2h\le q+6$, proving \eqref{bound}.
+
+Substituting $h=k+6+i-q$ and $c=2+i$ gives $2k+18-3n\le i$.
+But $c\ne2$ implies $i>0$, so $i\le2k+17-3n$ by definition.
+This contradiction proves the lower bound on omissions.
+
+\section{Attainment}
+Omit all $q=n-1$ pairs through one point. On the remaining $q$ points
+we need exactly $r=k+7+i-q$ further omissions. This is positive by
+$k+10>3n/2$. By \eqref{cap} it suffices to construct a graph of at
+least $r$ edges in which \emph{every} triple meets at most $3+i$ edges.
+Indeed, we can then delete surplus edges without losing this bound,
+and restoring the star adds three to the count on each active triple.
+
+For $i\le2$, adapt the triangle and matching constructions in
+\cite[proof of Theorem~6.8, p.~25]{C}. Take $i$ disjoint triangles and
+a maximum matching on the remaining points. The edge count is
+\[
+ 3i+\left\lfloor\frac{q-3i}{2}\right\rfloor
+ =\left\lfloor\frac{q+3i}{2}\right\rfloor\ge r,
+\]
+where the inequality is exactly $2k+17-3n\le i$.
+Selecting $j\ge1$ vertices of a triangle meets at most $j+1$ of its
+edges. Each remaining vertex meets at most one edge, so the three
+vertices meet at most $3+i$ edges in all.
+For $i=3$, a cycle on $q$ points has $q\ge r$ edges because
+$k+10\le2n-4$. Three vertices meet at most six edges.
+This attains the bound in every case and proves Theorem~\ref{main}.
+\hfill$\square$
+
+\section{Which pairs must be omitted?}
+The counting argument also determines when a full star is necessary
+at the optimum. The distinction comes from the equality case in the
+bound $2n-4$ in Section~2.
+
+\begin{corollary}\label{structure}
+Let $n,k$ be positive integers with $n\ge100$ and $3n/2<k+10\le2n-4$.
+Let $X$ be a largest family of pairs from $\{1,\ldots,n\}$ such that
+for any two distinct intersecting members at least $k+1$ pairs outside
+$X$ are disjoint from their union. Let $F$ have the pairs outside $X$
+as edges on these $n$ points. Then $F$ has a universal vertex, with
+exactly one exception up to relabelling. When $k+10=2n-4$ the complete
+bipartite graph $K_{2,n-2}$ is also optimal.
+
+Put $i=\min\{3,\max\{0,2k+17-3n\}\}$. If $i\le2$, deleting the universal
+vertex leaves $i$ disjoint triangles and $k+7+i-(n-1)-3i$ disjoint
+edges as components, with all other vertices isolated.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{main}, $m=|E(F)|=k+7+i$. The active triples meet at
+most $6+i$ edges by \eqref{cap}. For $i\le2$, we have $m<2n-4$ and
+$2m\ge3n-7$, so Section~2 forces a universal vertex.
+
+Suppose $i=3$ and there is no universal vertex. If every vertex belongs
+to an active triple, the maximum degree is at most nine. With $S$ the
+set of vertices of degree at least three, we have
+\[
+ 3n<2m\le 2n+7|S|.
+\]
+Thus $|S|\ge15$. For any vertex $a$, at least five members of $S$ lie
+outside its closed neighbourhood. Any two of them form with $a$ an
+active triple, so $\deg_F(a)+5\le9$. Now the maximum degree is at most
+four, and at least ten members of $S$ lie outside that neighbourhood.
+Two of these must be nonadjacent, giving $\deg_F(a)+6\le9$.
+This contradicts $2m>3n$.
+
+Hence some vertex $a$ belongs to no active triple. Choose a nonneighbour
+$b\ne a$. Every other point must be adjacent to both, exhausting the
+budget $m\le2n-4$. This forces equality and $F=K_{2,n-2}$ up to
+relabelling. Conversely, its active triples lie entirely in the larger
+part and meet six edges each. This satisfies \eqref{cap} at the endpoint,
+where $m=k+10$ and $i=3$.
+
+It remains to identify the graph $H$ left after deleting the centre for
+$i\le2$. Write $q=n-1$ and $r=m-q$. The argument of Section~3 applies
+with $h=r$ and $c=3+i$, since $2r\ge q-4$ and $r<q-1$.
+For $i=0$ it gives maximum degree at most one. For $i=1,2$ we have
+$2k+17-3n=i$, so $2r=q+3i$. Thus equality holds in \eqref{bound}.
+
+For $i=1$, the three degree-two vertices must form a triangle and
+all others have degree one. For $i=2$, the degree-three case gives
+$2r\le q+5$, so exactly six vertices have degree two and the others
+have degree one. The six induce a graph of maximum degree two with
+no independent triple. Each vertex must have two neighbours among the
+six, since otherwise at least four nonneighbours would have to form
+a clique. The induced graph is therefore a union of cycles. A six-cycle
+has an independent triple of alternate vertices, leaving two triangles
+as the only possibility. Their vertices have no further incident edges.
+The constructions of Section~4 realize all these forms.
+\end{proof}
+
+\paragraph{Formal statements.}
+In Lean, \href{https://github.com/the-omega-institute/trureturing/blob/3679e2c8305650f2aea5ba53a2795e7acc715361/D5/S3/Combinatorics/Graph/Kneser/FaultVisibility.lean}{\texttt{mutual\_shortest\_bridge}}
+expresses the shortest-path condition by counting selected pairs
+disjoint from each relevant triple, with allowance
+$\binom{n-3}{2}-(k+1)$.
+The declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/3679e2c8305650f2aea5ba53a2795e7acc715361/D5/S3/Combinatorics/Graph/Kneser/FaultVisibilityPostSubcubicMutual.lean}{\texttt{mutual\_post\_subcubic\_exact}}
+proves attainment and maximality in Theorem~\ref{main}.
+It uses the first $j=0,1,2$ satisfying
+$k+7+j\le\lfloor(3n+3j-3)/2\rfloor$, or $j=3$ if none does.
+Doubling gives $2k+17-3n\le j$, hence $j=i$. The classification in Corollary~\ref{structure} follows
+from the written proof above.
+
+\begin{thebibliography}{9}
+\bibitem{B} G.~Boruzanl{\i} Ekinci and C.~Bujt\'as,
+\emph{Mutual-visibility problems in Kneser and Johnson graphs},
+\href{https://arxiv.org/abs/2403.15645v1}{arXiv:2403.15645v1} (2024).
+Published in \emph{Ars Math. Contemp.} 25 (2025),
+\href{https://doi.org/10.26493/1855-3974.3344.4c8}{P3.07}.
+\bibitem{C} S.~Cicerone, \emph{Co-degree conditions for fault-tolerant
+mutual-visibility problems in graphs of diameter two},
+\href{https://arxiv.org/abs/2612.20000v1}{arXiv:2612.20000v1} (2026).
+\bibitem{D} S.~Cicerone, G.~Di Stefano, S.~Klav\v zar and G.~Zhang,
+\emph{Fault-tolerant mutual-visibility: complexity and solutions for grid-like networks},
+\href{https://arxiv.org/abs/2512.01978v1}{arXiv:2512.01978v1} (2025).
+Published in \emph{Networks} (2026),
+\href{https://doi.org/10.1002/net.70074}{doi:10.1002/net.70074}.
+\bibitem{M4} H.~Ma and W.~Zhang,
+\emph{Extremal sets in Cicerone's fault-tolerant mutual-visibility
+problem for $K(k+4,2)$}, Zenodo (2026),
+\href{https://doi.org/10.5281/zenodo.25619586}{doi:10.5281/zenodo.25619586}.
+\bibitem{M6} H.~Ma and W.~Zhang,
+\emph{Sharp stability for Cicerone's mutual-visibility problem
+on $K(k+6,2)$}, Zenodo (2026),
+\href{https://doi.org/10.5281/zenodo.25613099}{doi:10.5281/zenodo.25613099}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
+
